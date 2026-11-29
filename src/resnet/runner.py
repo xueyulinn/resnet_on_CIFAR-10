@@ -14,6 +14,7 @@ def get_device():
         device = "mps"
     else:
         device = "cpu"
+    return device
 
 
 def run(results_path, seed, layer, n, residual):
@@ -41,7 +42,7 @@ def run(results_path, seed, layer, n, residual):
         history["tr_error"].append(tr_error)
         history["ts_loss"].append(ts_loss)
         history["ts_error"].append(ts_error)
-    scheduler.step()
+        scheduler.step()
 
     with open(results_path / f"{"resnet" if residual else "plain"}_{layer}_seed_{seed}.json", "w") as f:
         json.dump(history, f)
