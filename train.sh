@@ -3,9 +3,9 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
-#SBATCH --gres=gpu
-#SBATCH --mem=32G
-#SBATCH --time=04:00:00
+#SBATCH --gres=gpu:v100-sxm2:1
+#SBATCH --mem=12G
+#SBATCH --time=10:00:00
 #SBATCH --job-name=resnet_cifar-10
 #SBATCH --output=logs/%j.out
 #SBATCH --error=logs/%j.err

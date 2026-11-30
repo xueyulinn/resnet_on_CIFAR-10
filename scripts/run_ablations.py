@@ -24,7 +24,7 @@ def main():
         configs = json.load(f)
     config = configs[ablation_idx]
 
-    for seed in range(5):
+    for seed in range(3):
         runner.run(RESULTS, seed,
                    config["layer"], config["n"], config["res"])
 
